@@ -7,21 +7,10 @@ El flujo integra ingeniería de datos gobernada con procesamiento de tensores en
 
 [Matriz Clínica Cruda (TCIA)] ──► (Transposición & Pandas/Spark) ──► [BRONZE: bronze_breast_dx]
                                                                               │
-                                                        (Normalización Biomarcadores + NLP Prep)
-                                                                              ▼
-                                                                   [SILVER: silver_breast_dx_clean]
-                                                                              │
-                                                    ┌─────────────────────────┴─────────────────────────┐
-                                                    ▼                                                   ▼
-                                     [Tensor Tabular (Biomarcadores)]                    [Tensor Texto (TF-IDF MRI)]
-                                     (ER, PR, HER2, Escala BI-RADS)                      (Hallazgos Radiológicos)
-                                                    │                                                   │
-                                                    └─────────────────────────┬─────────────────────────┘
-                                                                              ▼
-                                                            [Red Neuronal Multimodal (PyTorch)]
-                                                                              │
-                                                                              ▼
-                                                             [GOLD: gold_breast_dx_predictions]
+(Normalización Biomarcadores + NLP Prep) ──► [SILVER: silver_breast_dx_clean]
+│──► [Tensor Tabular (Biomarcadores)] (ER, PR, HER2, Escala BI-RADS)
+│──► [Tensor Texto (TF-IDF MRI)] (Hallazgos Radiológicos)
+──► [Red Neuronal Multimodal (PyTorch)] ──► [GOLD: gold_breast_dx_predictions]
 
 Etapas del Pipeline:
 
@@ -38,7 +27,7 @@ Etapas del Pipeline:
 4. Capa Gold (gold_breast_dx_predictions):
 	• Almacenamiento de las inferencias y probabilidades del modelo en Unity Catalog, listas para consumo analítico y auditoría clínica.
 
-Resultados y Hallazgos Destacados
+Resultados y Hallazgos Destacados:
 
 • Convergencia del entrenamiento: Reducción consistente de la función de pérdida (BCELoss) desde 0.3957 hasta 0.1019 en 50 épocas.
 • Detección de discordancias clínicas: En casos con etiquetas textuales ambiguas (ej. "stromal hyperplasia no CA"), la fusión de tensores de biomarcadores e imagenología permitió al modelo asignar una probabilidad baja (0.1607), demostrando utilidad como sistema de segunda lectura y control de calidad clínica.
